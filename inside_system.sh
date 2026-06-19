@@ -56,9 +56,8 @@ grub-mkconfig -o /boot/grub/grub.cfg
 pacman -Syu --noconfirm
 
 # Install and enable network manager and iwd
-pacman -S networkmanager iwd --noconfirm
+pacman -S networkmanager --noconfirm
 systemctl enable NetworkManager
-systemctl enable iwd
 
 
 # Download pacman.conf (enables mirrors)
@@ -84,26 +83,26 @@ systemctl enable reflector.service
 
 # Set up changemac service
 # TODO: Provide yes or no prompt for enabling changemac on each network device
-pacman -S macchanger --noconfirm
-curl -L https://raw.githubusercontent.com/Zombant/InstallArch/master/changemac@.service > /etc/systemd/system/changemac@.service
-devices=( $(ip link show | awk '{if ($1 ~ "[0-9]:") print substr($2, 1, length($2)-1) }') )
-for device in "${devices[@]}"
-do
-    case $device in 
-        "e"*)
-            echo "Enabling changemac service for "$device
-            systemctl enable changemac@"$device"
-            echo ""
-            ;;
-        "w"*)
-            echo "Enabling changemac service for "$device
-            #nmcli radio wifi off
-            systemctl enable changemac@"$device"
-            #nmcli radio wifi on
-            echo ""
-            ;;
-    esac
-done
+#pacman -S macchanger --noconfirm
+#curl -L https://raw.githubusercontent.com/Zombant/InstallArch/master/changemac@.service > /etc/systemd/system/changemac@.service
+#devices=( $(ip link show | awk '{if ($1 ~ "[0-9]:") print substr($2, 1, length($2)-1) }') )
+#for device in "${devices[@]}"
+#do
+#    case $device in 
+#        "e"*)
+#            echo "Enabling changemac service for "$device
+#            systemctl enable changemac@"$device"
+#            echo ""
+#            ;;
+#        "w"*)
+#            echo "Enabling changemac service for "$device
+#            #nmcli radio wifi off
+#            systemctl enable changemac@"$device"
+#            #nmcli radio wifi on
+#            echo ""
+#            ;;
+#    esac
+#done
 
 
 # Install and set up other necessities for a base install

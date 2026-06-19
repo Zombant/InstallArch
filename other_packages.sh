@@ -181,7 +181,7 @@ nano "Terminal text editor" on \
 ))
 
 # Development:
-PACKAGES+=($(dialog --stdout --checklist "Development:" 40 80 20 \
+PACKAGES+=($(dialog --stdout --checklist "Development:" 40 80 21 \
 android-studio "(AUR)" on \
 arduino "Arduino CLI" on \
 arduino-ide-bin "(AUR) Arduino GUI" on \
@@ -189,6 +189,7 @@ valgrind "Memory leak checker" on \
 rust "" on \
 jre-openjdk "OpenJDK full java runtime environment" on \
 python-pipx "Python package manager (Arch)" on \
+uvicorn "ASGI server (to be used with python)" on \
 unityhub "(AUR) Unity game engine installer" on \
 dotnet-runtime ".NET Core runtime (needed for unity)" on \
 dotnet-sdk ".NET Core sdk (needed for unity)" on \
@@ -277,8 +278,9 @@ joplin-appimage "(AUR) Note-taking app" on
 ))
 
 # Media players:
-PACKAGES+=($(dialog --stdout --checklist "Media Players:" 15 80 4 \
-feh "Image viewer" on \
+PACKAGES+=($(dialog --stdout --checklist "Media Players:" 15 80 5 \
+feh "Very basic image viewer" on \
+gwenview "Plasma image viewer" on \
 vlc "Media player" on \
 mpv "Video player" on \
 mpg123 "Audio player" on
@@ -296,7 +298,7 @@ soapyrtlsdr "Needed for soapy SDR driver for RTL-SDR" on \
 ))
 
 # Other Apps
-PACKAGES+=($(dialog --stdout --checklist "Other Apps:" 50 80 20 \
+PACKAGES+=($(dialog --stdout --checklist "Other Apps:" 50 80 21 \
 stellarium "Planetarium software" on \
 baobab "GUI directory tree analyzer" on \
 android-file-transfer "Android MTP client" on \
@@ -317,6 +319,7 @@ kicad "Electronic schematic and PCB design tools" on \
 kicad-library "KiCAD symbol, footprint, and template libraries" on \
 kicad-library-3d "KiCAD 3D model libraries" on \
 wike "Wikipedia viewer" on \
+fzf "Fuzzy search" on
 ))
 
 # Fun stuff:
@@ -400,6 +403,8 @@ do
             ;;
     esac
 done
+
+systemctl enable --now bluetooth.service
 
 # Changing brightness for devices with brightness setting
 # TODO: Move this to inside_system.sh
