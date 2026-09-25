@@ -163,11 +163,12 @@ nmap "Network discovery and security" on \
 ))
 
 # Games:
-PACKAGES+=($(dialog --stdout --checklist "Games:" 15 80 4 \
+PACKAGES+=($(dialog --stdout --checklist "Games:" 15 80 5 \
 steam "" on \
 ttf-liberation "Font needed for steam" on \
 minecraft-launcher "(AUR)" on \
-nbtexplorer-bin "(AUR) Open .nbt files for minecraft" on
+nbtexplorer-bin "(AUR) Open .nbt files for minecraft" on \
+bs-manager-bin "(AUR) Mod manager for beat saber" on
 ))
 
 # Document/Text Editors:
@@ -206,8 +207,9 @@ cmake "Cross-platform make system" on
 ))
 
 # Graphics/Design:
-PACKAGES+=($(dialog --stdout --checklist "Graphics/Design:" 20 80 5 \
+PACKAGES+=($(dialog --stdout --checklist "Graphics/Design:" 20 80 6 \
 gimp "Powerful image editor" on \
+inkscape "Vector Image editor" on \
 blender "3D graphics creation" on \
 freecad "Parametric CAD" on \
 imagemagick "Image viewing/manipulation" on \
