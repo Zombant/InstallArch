@@ -7,7 +7,7 @@
 pacman -S dialog --noconfirm
 
 # System Basics:
-PACKAGES+=($(dialog --stdout --checklist "System Basics:" 80 80 8 \
+PACKAGES+=($(dialog --stdout --checklist "System Basics:" 80 80 9 \
 ntfs-3g "FOSS implementation of NTFS filesystem" on \
 cifs-utils "Tools for CIFS filesystem (Samba)" on \
 fuse "Allow mounting filesystems" on \
@@ -16,6 +16,7 @@ libnotify "Notification library" on \
 base-devel "Group of packages for AUR" on \
 paru-bin "(AUR) AUR Helper" on \
 snapd "(AUR) For installing snap packages" on \
+flatpak "Flatpak app manager" on
 ))
 
 # System utilities:
