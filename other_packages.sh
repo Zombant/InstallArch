@@ -4,6 +4,13 @@
 # --test    Do not install packages, only test that the script is up to date
 # --show-all   Used with test mode to show included packages
 
+# Ensure a username or argument is passed
+if [ -z "$1" ]; then
+    echo "Error: You must provide a username or --test as the first argument."
+    echo "Usage: sudo ./other_packages.sh <username>"
+    exit 1
+fi
+
 pacman -S dialog --noconfirm
 
 # System Basics:
@@ -15,8 +22,8 @@ dunst "Notification daemon" on \
 libnotify "Notification library" on \
 base-devel "Group of packages for AUR" on \
 paru-bin "(AUR) AUR Helper" on \
-snapd "(AUR) For installing snap packages" on \
-flatpak "Flatpak app manager" on
+flatpak "Flatpak app manager" on \
+docker "Program containers" on
 ))
 
 # System utilities:
@@ -133,7 +140,7 @@ pipewire-alsa "ALSA compatability" on \
 pipewire-jack "JACK compatability" on \
 wireplumber "Session manager for pipewire" on \
 pasystray "Tray icon for pulseaudio/pipewire-pulse (not required for DE)" on \
-pavucontrol "Graphical pulseaudio/pipewire-pulse control" on
+pavucontrol "Graphical pulseaudio/pipewire-pulse control" on \
 alsa-utils "ALSA utilities" on \
 bluez "Bluetooth protocol stack" on \
 bluez-utils "Bluetooth utility" on \
@@ -175,7 +182,7 @@ bs-manager-bin "(AUR) Mod manager for beat saber" on
 # Document/Text Editors:
 PACKAGES+=($(dialog --stdout --checklist "Document/Text Editors:" 40 80 6 \
 libreoffice-fresh "" on \
-vscodium-bin "(AUR) Open source version of VSCode" \
+vscodium "(AUR) Open source version of VSCode" on \
 neovim "Better vim" on \
 emacs "Complicated editor" on \
 gedit "Graphical text editor" on \
@@ -372,7 +379,7 @@ fi
 for item in "${PACKAGES[@]}"
 do
     case "$item" in
-        brave-bin | android-studio | paru-bin | zoom | joplin-appimage | blugon | minecraft-launcher |  moc-pulse-svn | ttf-ms-fonts | ttf-vista-fonts | unityhub | nbtexplorer-bin | polybar-spotify-module | rtcqs | ltspice | stm32cubeide | sdrpp-git | dump1090 | vscodium-bin | snapd | arduino-ide-bin)
+        brave-bin | android-studio | paru-bin | zoom | joplin-appimage | blugon | minecraft-launcher |  moc-pulse-svn | ttf-ms-fonts | ttf-vista-fonts | unityhub | nbtexplorer-bin | polybar-spotify-module | rtcqs | ltspice | stm32cubeide | sdrpp-git | dump1090 | vscodium | arduino-ide-bin)
             location=$(pwd)
             mkdir /home/${1}/clones/
             cd /home/${1}/clones/
@@ -380,7 +387,7 @@ do
             chown ${1} ${item}
             cd ${item}
             sudo -u ${1} makepkg -si --noconfirm
-            cd location
+            cd "$location"
             ;;
         *)
             pacman -S $item --noconfirm ;;
@@ -392,17 +399,6 @@ do
         pulseaudio)
             pulseaudio --check
             pulseaudio -D
-            ;;
-        qemu)
-            systemctl enable --now libvirtd
-            usermod -G libvirt -a ${1}
-            ;;
-        snapd)
-            systemctl enable --now snapd.socket
-            ln -s /var/lib/snapd/snap /snap
-            ;;
-        syncthing)
-            systemctl enable --now syncthing@$USER.service
             ;;
     esac
 done
