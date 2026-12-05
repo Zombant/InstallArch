@@ -102,7 +102,7 @@ konsave "Plasma config saver" on
 ))
 
 # Themes/Wallpapers/Icons/Fonts:
-PACKAGES+=($(dialog --stdout --checklist "Appearance:" 30 80 17 \
+PACKAGES+=($(dialog --stdout --checklist "Appearance:" 30 80 18 \
 ttf-mononoki-nerd "Font" on \
 ttf-roboto-mono-nerd "Main font" on \
 ttf-ubuntu-font-family "Ubuntu fonts" on \
@@ -119,7 +119,8 @@ breeze-icons "Breeze theme icons" on \
 arc-gtk-theme "Arc GTK2, GTK3, GTK4 theme" on \
 materia-gtk-theme "Material design theme" on \
 arc-icon-theme "Arc icon theme" on \
-papirus-icon-theme "Papirus icon theme" on
+papirus-icon-theme "Papirus icon theme" on \
+skyrim-cursor-theme "(AUR) Skyrim cursor theme" on
 ))
 
 
@@ -150,17 +151,17 @@ blueman "Bluetooth manager" on
 # Browsers:
 PACKAGES+=($(dialog --stdout --checklist "Browsers:" 20 80 2 \
 brave-bin "(AUR) Privacy fork of chromium" on \
-firefox "" on \
+firefox "" on
 ))
 
 # Communication:
 PACKAGES+=($(dialog --stdout --checklist "Communication:" 15 80 2 \
 discord "" on \
-zoom "(AUR)" on \
+zoom "(AUR)" on
 ))
 
 # Network/Internet Tools
-PACKAGES+=($(dialog --stdout --checklist "Network/Internet Tools:" 20 80 7 \
+PACKAGES+=($(dialog --stdout --checklist "Network/Internet Tools:" 20 80 8 \
 putty "SSH/Telnet client" on \
 qbittorrent "Bittorrent client" on \
 syncthing "P2P file sync" on \
@@ -168,6 +169,7 @@ tailscale "VPN mesh" on \
 openbsd-netcat "Includes nc command" on \
 wireshark-qt "GUI network traffic and protocol analyzer" on \
 nmap "Network discovery and security" on \
+sunshine-bin "(AUR) Remote desktop server" on
 ))
 
 # Games:
@@ -253,14 +255,15 @@ gcc-fortran "Needed for octave" on
 ))
 
 # Virtual Machines:
-PACKAGES+=($(dialog --stdout --checklist "Virtual Machines:" 30 80 2 \
+PACKAGES+=($(dialog --stdout --checklist "Virtual Machines:" 30 80 3 \
 #TODO: Update qemu
 #qemu "" on \
 #virt-manager "Front-end for qemu" on \
 #ebtables "Needed for qemu" on \
 #dnsmasq "Needed for qemu" on \
 virtualbox "" on \
-virtualbox-host-modules-arch "Needed for virtualbox" on
+virtualbox-host-modules-arch "Needed for virtualbox" on \
+vmware-workstation "Virtual machines" on
 ))
 
 # Terminals:
@@ -308,7 +311,7 @@ soapyrtlsdr "Needed for soapy SDR driver for RTL-SDR" on \
 ))
 
 # Other Apps
-PACKAGES+=($(dialog --stdout --checklist "Other Apps:" 50 80 21 \
+PACKAGES+=($(dialog --stdout --checklist "Other Apps:" 50 80 24 \
 stellarium "Planetarium software" on \
 baobab "GUI directory tree analyzer" on \
 android-file-transfer "Android MTP client" on \
@@ -329,7 +332,10 @@ kicad "Electronic schematic and PCB design tools" on \
 kicad-library "KiCAD symbol, footprint, and template libraries" on \
 kicad-library-3d "KiCAD 3D model libraries" on \
 wike "Wikipedia viewer" on \
-fzf "Fuzzy search" on
+fzf "Fuzzy search" on \
+openrgb "Control PC RGB lights" on \
+obs-studio "Desktop recording and streaming" on \
+obs-pipewire-audio-capture-bin "(AUR) For recording desktop audio for OBS" on
 ))
 
 # Fun stuff:
@@ -379,7 +385,7 @@ fi
 for item in "${PACKAGES[@]}"
 do
     case "$item" in
-        brave-bin | android-studio | paru-bin | zoom | joplin-appimage | blugon | minecraft-launcher |  moc-pulse-svn | ttf-ms-fonts | ttf-vista-fonts | unityhub | nbtexplorer-bin | polybar-spotify-module | rtcqs | ltspice | stm32cubeide | sdrpp-git | dump1090 | vscodium | arduino-ide-bin)
+        brave-bin | android-studio | paru-bin | zoom | joplin-appimage | blugon | minecraft-launcher |  moc-pulse-svn | ttf-ms-fonts | ttf-vista-fonts | unityhub | nbtexplorer-bin | polybar-spotify-module | rtcqs | ltspice | stm32cubeide | sdrpp-git | dump1090 | vscodium | arduino-ide-bin | sunshine-bin | skyrim-cursor-theme | obs-pipewire-audio-capture-bin)
             location=$(pwd)
             mkdir /home/${1}/clones/
             cd /home/${1}/clones/
