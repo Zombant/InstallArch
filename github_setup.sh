@@ -1,9 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
-read -p "Enter your email: " EMAIL
+read -rp "Enter your email: " EMAIL
 
-ssh-keygen -t ed25519 -C $EMAIL
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
+ssh-keygen -t ed25519 -C "$EMAIL"
 
-echo "Now create a new SSH key on github and copy the contents of \"~/.ssh/id_ed25519.pub\""
+echo ""
+echo "Now create a new SSH key on GitHub and copy the public key below (~/.ssh/id_ed25519.pub):"
+echo ""
+cat "$HOME/.ssh/id_ed25519.pub"

@@ -1,13 +1,23 @@
 #!/bin/bash
+set -euo pipefail
 
-read -p "Enter URL to the github repo: " REPO
-echo $REPO
-mkdir ~/configs/
+read -rp "Enter URL to the github repo: " REPO
+git clone --bare "$REPO" "$HOME/configs"
 
-rm ~/.bashrc
-rm ~/.bash_profile
+config() {
+    /usr/bin/git --git-dir="$HOME/configs/" --work-tree="$HOME" "$@"
+}
 
-/usr/bin/git --git-dir=$HOME/configs/ --work-tree=$HOME clone --bare $REPO ~/configs/
-/usr/bin/git --git-dir=$HOME/configs/ --work-tree=$HOME checkout
-/usr/bin/git --git-dir=$HOME/configs/ --work-tree=$HOME config --local status.showUntrackedFiles no
-/usr/bin/git --git-dir=$HOME/configs/ --work-tree=$HOME push --set-upstream origin master
+if ! checkout_err=$(config checkout 2>&1); then
+    echo "Backing up conflicting dotfiles to $HOME/.config-backup..."
+    mkdir -p "$HOME/.config-backup"
+    printf '%s\n' "$checkout_err" | sed -n 's/^[[:space:]]\+//p' | while IFS= read -r file; do
+        if [ -e "$HOME/$file" ]; then
+            mkdir -p "$HOME/.config-backup/$(dirname "$file")"
+            mv "$HOME/$file" "$HOME/.config-backup/$file"
+        fi
+    done
+    config checkout
+fi
+
+config config --local status.showUntrackedFiles no
